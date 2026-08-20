@@ -1,0 +1,42 @@
+name: quality
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-analyze:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_DB: shortener_test, POSTGRES_USER: shortener, POSTGRES_PASSWORD: shortener}
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U shortener -d shortener_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RUN_POSTGRES_TESTS: true
+      POSTGRES_TEST_URL: jdbc:postgresql://localhost:5432/shortener_test
+      POSTGRES_TEST_USER: shortener
+      POSTGRES_TEST_PASSWORD: shortener
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - run: mvn --batch-mode clean verify -Ddependency-check.skip=true
+  dependency-vulnerability-scan:
+    if: ${{ secrets.NVD_API_KEY != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - env: {NVD_API_KEY: "${{ secrets.NVD_API_KEY }}"}
+        run: mvn --batch-mode verify -DskipTests
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t url-shortener:${{ github.sha }} .

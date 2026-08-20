@@ -1,0 +1,12 @@
+spring.datasource.url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+spring.jackson.deserialization.fail-on-unknown-properties: true
+spring.jpa.hibernate.ddl-auto: validate
+spring.flyway.enabled: true
+spring.jpa.open-in-view: false
+shortener:
+  base-url: http://test
+  admin-api-key: secret
+  rate-limit-per-minute: 100
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true

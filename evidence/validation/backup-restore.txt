@@ -1,0 +1,6 @@
+Validation date: 2026-08-19
+Method: cold copy of the stopped H2 database followed by startup against a clean restore directory
+Source create: passed
+Restored startup and Flyway validation: passed
+Restored alias lookup: passed
+Restored destination: https://example.com/restored

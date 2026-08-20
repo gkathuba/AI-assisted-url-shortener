@@ -1,0 +1,7 @@
+Validation date: 2026-08-19
+Scanner: Trivy 0.66.0; local image scan using public vulnerability databases
+Target: url-shortener:review
+Scope: Alpine runtime and service/app.jar
+Severity gate: HIGH, CRITICAL
+Result: PASS - 0 HIGH and 0 CRITICAL findings in both targets
+Remediation: Spring Boot 3.5.16, PostgreSQL JDBC 42.7.12, Alpine JRE, upgraded Alpine packages

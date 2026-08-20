@@ -1,0 +1,11 @@
+Validation date: 2026-08-19
+Command: mvn clean verify -Ddependency-check.skip=true
+Result: BUILD SUCCESS
+Tests: 13 run, 0 failures, 0 errors, 0 skipped, including PostgreSQL 17
+Checkstyle: 0 violations
+SpotBugs: 0 findings after documented narrow exclusions
+JaCoCo: configured thresholds passed
+Flyway/Hibernate: migration and schema validation passed
+Container: Java 21 build passed
+Trivy image scan: 0 HIGH, 0 CRITICAL
+OWASP Dependency-Check: skipped; no OWASP vulnerability-pass claim

@@ -1,0 +1,4 @@
+Evidence classification: retained release record; not rerun during session AI-014
+
+Recorded flow: health UP; create 201; replay 200; redirect 302; analytics observes click; authenticated delete 204; subsequent redirect 410.
+See docs/VERIFICATION.md for detailed commands and results.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <!-- Spring owns these constructor-injected singleton collaborators; they are not caller-owned value objects. -->
+  <Match>
+    <Class name="com.example.shortener.api.LinkController"/>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!-- The value is copied only after a strict CR/LF-free allowlist and 128-character limit. -->
+  <Match>
+    <Class name="com.example.shortener.web.RequestIdFilter"/>
+    <Bug pattern="HRS_REQUEST_PARAMETER_TO_HTTP_HEADER"/>
+  </Match>
+</FindBugsFilter>

@@ -1,0 +1,22 @@
+server.port: ${PORT:8080}
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/shortener;AUTO_SERVER=TRUE}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  flyway:
+    enabled: true
+shortener:
+  base-url: ${BASE_URL:http://localhost:8080}
+  admin-api-key: ${ADMIN_API_KEY:}
+  rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:60}
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+  endpoint.health.show-details: never

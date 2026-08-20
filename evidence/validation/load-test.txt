@@ -1,0 +1,16 @@
+Validation date: 2026-08-19
+Tool: ApacheBench
+Target: packaged Spring Boot redirect path with asynchronous analytics
+Requests: 1000
+Concurrency: 25
+Expected response: HTTP 302 for every measured request
+Failed requests: 0
+Observed redirects: 1000
+Requests per second: 1660.28
+Mean request time: 15.058 ms
+p50: 11 ms
+p95: 41 ms
+p99: 74 ms
+Maximum: 132 ms
+
+This is a bounded local regression/load check, not a production capacity benchmark or SLO certification.
