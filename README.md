@@ -2,6 +2,8 @@
 
 Reviewable Java 21 / Spring Boot 3.5.16 prototype with JPA, Flyway, H2/PostgreSQL validation, Bean Validation, Actuator, idempotent creation, redirects, analytics, expiry, soft deletion, rate limiting, and consistent errors.
 
+Repository: https://github.com/gkathuba/AI-assisted-url-shortener
+
 ## Prerequisites
 
 - JDK 21+
